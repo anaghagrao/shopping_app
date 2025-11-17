@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-3">
+  <div class="col-md-3">
+    <h5>Categories</h5>
+    <ul class="list-group">
+      <a href="/products" class="list-group-item">All</a>
+      {% for c in categories %}
+      <a href="/products?category={{ c }}" class="list-group-item">{{ c }}</a>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="col-md-9">
+    <div class="d-flex justify-content-between mb-3">
+      <div>
+        <label>Sort:</label>
+        <a href="?sort=low" class="btn btn-sm btn-outline-secondary">Low → High</a>
+        <a href="?sort=high" class="btn btn-sm btn-outline-secondary">High → Low</a>
+      </div>
+      <div><a href="/cart" class="btn btn-primary">View Cart</a></div>
+    </div>
+
+    <div class="row">
+      {% for p in products %}
+      <div class="col-md-4">
+        <div class="card product-card">
+          <img src="{{ p.image }}" class="card-img-top" alt="{{ p.name }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ p.name }}</h5>
+            <p class="card-text">₹ {{ p.price }}</p>
+            <a href="/product/{{ p.id }}" class="btn btn-sm btn-outline-primary">View</a>
+            <a href="/add_to_cart/{{ p.id }}" class="btn btn-sm btn-success">Add to cart</a>
+            <a href="/add_to_wishlist/{{ p.id }}" class="btn btn-sm btn-outline-warning">Wishlist</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

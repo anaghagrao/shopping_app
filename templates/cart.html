@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Your Cart</h3>
+{% if items %}
+<form method="post" action="/update_cart/0"> <!-- placeholder to show form usage -->
+<table class="table">
+  <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for it in items %}
+    <tr>
+      <td>{{ it.product.name }}</td>
+      <td>₹ {{ it.product.price }}</td>
+      <td>
+        <form method="post" action="/update_cart/{{ it.cart_id }}">
+          <input name="qty" type="number" value="{{ it.qty }}" min="0" style="width:70px;">
+          <button class="btn btn-sm btn-primary" type="submit">Update</button>
+        </form>
+      </td>
+      <td>₹ {{ it.total }}</td>
+      <td><a href="/remove_from_cart/{{ it.cart_id }}" class="btn btn-sm btn-danger">Remove</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<h4>Total: ₹ {{ total }}</h4>
+<a href="/checkout" class="btn btn-success">Proceed to Checkout</a>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Your Orders</h3>
+{% for o in orders %}
+<div class="card mb-2">
+  <div class="card-body">
+    <h5>Order #{{ o.order.id }} — ₹ {{ o.order.total_amount }} — {{ o.order.created_on.strftime("%Y-%m-%d %H:%M") }}</h5>
+    <p>Address: {{ o.order.address }}</p>
+    <ul>
+     {% for it in o["items"] %}
+
+        <li>{{ it.qty }} x {{ it.product.name }} @ ₹ {{ it.price }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% else %}
+<p>No orders yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ action }} Product</h3>
+<form method="post">
+  <input class="form-control mb-2" name="name" placeholder="Name" value="{{ product.name if product else '' }}" required>
+  <input class="form-control mb-2" name="price" placeholder="Price" value="{{ product.price if product else '' }}" required>
+  <input class="form-control mb-2" name="image" placeholder="Image URL" value="{{ product.image if product else '' }}">
+  <input class="form-control mb-2" name="category" placeholder="Category" value="{{ product.category if product else '' }}">
+  <textarea class="form-control mb-2" name="description" placeholder="Description">{{ product.description if product else '' }}</textarea>
+  <button class="btn btn-primary">{{ action }}</button>
+</form>
+{% endblock %}
